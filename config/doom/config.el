@@ -28,6 +28,11 @@
 (add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
 
 (setq display-line-numbers-type 'relative)
+(global-display-line-numbers-mode 1)
+
+;; treat underscores as part of words
+(after! evil
+  (modify-syntax-entry ?_ "w" (standard-syntax-table)))
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `with-eval-after-load' block, otherwise Doom's defaults may override your
