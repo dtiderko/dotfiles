@@ -2,47 +2,18 @@
 
 ## Requirements
 
-- for the alacritty stuff
-    - alacritty
-- for the git stuff
-    - git
-    - gnupg
-- for the bash stuff
-    - starship
-    - direnv
-    - (optional) nix-direnv
-    - eza
-- for the emacs stuff
-    - Monocraft font
-    - whatever is listed as the [Doom Emacs requirements](https://doomemacs.org/#prerequisites)
-    - whatever the `doom doctor` commands complains about (after running the install script)
-- for the neovim stuff
-    - neovim (nightly)
-    - ripgrep
-    - fd
-    - gcc
-    - nodejs_24
-    - tree-sitter
-    - wl-clipboard
-    - extra formatter
-        - python313Packages.black
-        - python313Packages.isort
-        - python313Packages.docformatter
-        - stylua
-    - lsp
-        - basedpyright
-        - bash-language-server
-        - clang-tools
-        - cmake-language-server
-        - haskell-language-server
-        - lua-language-server
-        - nixd
-        - rust-analyzer
-        - typescript-language-server
-        - vscode-langservers-extracted
-        - zls
-    - dap
-        - gdb
+Run the following command:
+
+```bash
+bash check_deps.sh
+```
+
+**For Neovim:** \
+- run `:checkhealth` inside Neovim
+
+**For Emacs:** \
+- check the [Doom Emacs requirements](https://doomemacs.org/#prerequisites)
+- run `doom doctor` in any console
 
 ## Installation
 
