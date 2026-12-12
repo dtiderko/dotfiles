@@ -1,10 +1,12 @@
 vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
-	"https://github.com/lukas-reineke/lsp-format.nvim",
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/mason-org/mason-lspconfig.nvim",
+	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+	"https://github.com/stevearc/conform.nvim",
 })
 
 local lsp_servers = {
-	"basedpyright",
 	"bashls",
 	"clangd",
 	"cmake",
@@ -13,23 +15,25 @@ local lsp_servers = {
 	"html",
 	"jsonls",
 	"lua_ls",
-	"nixd",
+	"ruff",
 	"rust_analyzer",
+	"stylua",
 	"ts_ls",
+	"ty",
 	"zls",
 }
 
-require("lsp-format").setup()
+require("mason").setup()
+require("mason-lspconfig").setup({
+	ensure_installed = lsp_servers,
+})
 
 vim.lsp.enable(lsp_servers)
 vim.api.nvim_create_autocmd("LspAttach", {
-	callback = function(args)
+	callback = function()
 		local bufmap = function(mode, lhs, rhs)
 			vim.keymap.set(mode, lhs, rhs, { buffer = true })
 		end
-
-		local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-		require("lsp-format").on_attach(client, args.buf)
 
 		-- help
 		bufmap("n", "K", vim.lsp.buf.hover)
@@ -52,33 +56,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -------------------------------------------------------------------------------
 --                            Non-LSP Formatters                             --
 -------------------------------------------------------------------------------
+require("conform").setup({
+	formatters_by_ft = {
+		python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
+		lua = { "stylua" },
+	},
 
-local grp = vim.api.nvim_create_augroup(
-	"Format on save",
-	-- prevent loading an auto-command repeatedly every time a file is resourced
-	{ clear = true }
-)
-
-vim.api.nvim_create_autocmd("BufWritePost", {
-	pattern = { "*.py" },
-	callback = function()
-		local filename = vim.api.nvim_buf_get_name(0)
-		vim.cmd("silent !black --preview -q " .. filename)
-		vim.cmd("silent !isort --profile black --float-to-top -q " .. filename)
-		vim.cmd("silent !docformatter --in-place --black " .. filename)
-	end,
-	group = grp,
+	format_on_save = {
+		timeout_ms = 500,
+		lsp_format = "fallback",
+	},
 })
-
-vim.api.nvim_create_autocmd("BufWritePost", {
-	pattern = { "*.lua" },
-	callback = function()
-		local filename = vim.api.nvim_buf_get_name(0)
-		vim.cmd("silent !stylua " .. filename)
-	end,
-	group = grp,
-})
-
 -------------------------------------------------------------------------------
 --                            Special LSP config                             --
 -------------------------------------------------------------------------------
