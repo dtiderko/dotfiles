@@ -37,19 +37,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- help
 		bufmap("n", "K", vim.lsp.buf.hover)
-		bufmap("n", "gd", vim.lsp.buf.definition)
-		bufmap("n", "gD", vim.lsp.buf.declaration)
-		bufmap("n", "gi", vim.lsp.buf.implementation)
-		bufmap("n", "go", vim.lsp.buf.type_definition)
-		bufmap("n", "gr", vim.lsp.buf.references)
-		bufmap("n", "gs", vim.lsp.buf.signature_help)
+		bufmap("n", "cd", vim.lsp.buf.definition)
+		bufmap("n", "cD", vim.lsp.buf.declaration)
+		bufmap("n", "ci", vim.lsp.buf.implementation)
+		bufmap("n", "ct", vim.lsp.buf.type_definition)
+		bufmap("n", "cr", vim.lsp.buf.references)
+		bufmap("n", "cs", vim.lsp.buf.signature_help)
 
 		-- actions
-		bufmap("n", "<leader>rn", vim.lsp.buf.rename)
-		bufmap("n", "<leader>a", vim.lsp.buf.code_action)
+		bufmap("n", "<leader>cr", vim.lsp.buf.rename)
+		bufmap("n", "<leader>ca", vim.lsp.buf.code_action)
 
 		-- errors
-		bufmap("n", "gl", vim.diagnostic.open_float)
+		bufmap("n", "ce", vim.diagnostic.open_float)
 	end,
 })
 

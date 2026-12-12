@@ -1,20 +1,22 @@
 vim.g.mapleader = " "
 
+local map = vim.keymap.set
+
 -- terminal
-vim.keymap.set("n", "<leader>t", vim.cmd.term)
-vim.keymap.set("t", "<esc>", [[<C-\><C-n>]])
+map("n", "<leader>ot", vim.cmd.term)
+map("t", "<esc>", [[<C-\><C-n>]])
 
 -- buffers
-vim.keymap.set("n", "<leader>bp", vim.cmd.bp)
-vim.keymap.set("n", "<leader>bn", vim.cmd.bn)
+map("n", "<leader>bp", vim.cmd.bp)
+map("n", "<leader>bn", vim.cmd.bn)
 
 -- pane switching
-vim.keymap.set("n", "<leader>h", [[<C-w><C-h>]])
-vim.keymap.set("n", "<leader>j", [[<C-w><C-j>]])
-vim.keymap.set("n", "<leader>k", [[<C-w><C-k>]])
-vim.keymap.set("n", "<leader>l", [[<C-w><C-l>]])
+map("n", "<leader>wh", [[<C-w><C-h>]])
+map("n", "<leader>wj", [[<C-w><C-j>]])
+map("n", "<leader>wk", [[<C-w><C-k>]])
+map("n", "<leader>wl", [[<C-w><C-l>]])
 
 -- pane existence
-vim.keymap.set("n", "<leader>s", vim.cmd.split)
-vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
-vim.keymap.set("n", "<leader>q", vim.cmd.q)
+map("n", "<leader>ws", vim.cmd.split)
+map("n", "<leader>wv", vim.cmd.vsplit)
+map("n", "<leader>wq", vim.cmd.q)
