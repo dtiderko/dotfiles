@@ -10,9 +10,8 @@ require("dtiderko.git")
 require("dtiderko.lsp")
 require("dtiderko.dap")
 require("dtiderko.oil")
-require("dtiderko.telescope")
+require("dtiderko.pick")
 require("dtiderko.treesitter")
-require("dtiderko.ufo")
 
 -------------------------------------------------------------------------------
 --                                   Theme                                   --
@@ -28,18 +27,28 @@ vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 -------------------------------------------------------------------------------
 
 vim.pack.add({
-	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/lukas-reineke/indent-blankline.nvim",
-	"https://github.com/RRethy/vim-illuminate",
+	"https://github.com/nvim-mini/mini.cursorword",
+	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/nvim-mini/mini.hipatterns",
 })
-require("nvim-autopairs").setup()
-require("ibl").setup()
 
-vim.pack.add({
-	"https://github.com/folke/todo-comments.nvim",
-	"https://github.com/nvim-lua/plenary.nvim",
+require("mini.pairs").setup()
+require("mini.cursorword").setup()
+require("ibl").setup()
+local hipatterns = require("mini.hipatterns")
+hipatterns.setup({
+	highlighters = {
+		-- Highlight standalone 'FIXME', 'HACK', 'TODO', 'NOTE'
+		fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "MiniHipatternsFixme" },
+		hack = { pattern = "%f[%w]()HACK()%f[%W]", group = "MiniHipatternsHack" },
+		todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "MiniHipatternsTodo" },
+		note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "MiniHipatternsNote" },
+
+		-- Highlight hex color strings (`#rrggbb`) using that color
+		hex_color = hipatterns.gen_highlighter.hex_color(),
+	},
 })
-require("todo-comments").setup()
 
 -------------------------------------------------------------------------------
 --                                 Provider                                  --

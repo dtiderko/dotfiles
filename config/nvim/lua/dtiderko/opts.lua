@@ -1,36 +1,32 @@
-vim.opt.updatetime = 50 -- faster completion
+vim.opt.updatetime = 50
+vim.opt.clipboard = "unnamedplus"
+vim.opt.undofile = true
 
+-- line numbers
 vim.opt.number = true
 vim.opt.relativenumber = true
 
-vim.opt.tabstop = 2
-vim.opt.softtabstop = 2
-vim.opt.shiftwidth = 2
+-- indentation
 vim.opt.expandtab = true
-
 vim.opt.smartindent = true
-vim.opt.autoindent = true
+vim.opt.softtabstop = 4
+vim.opt.tabstop = 4
 
+-- line visibility
+vim.opt.scrolloff = 8
 vim.opt.wrap = false
 
-vim.opt.incsearch = true
-vim.opt.hlsearch = true
-
-vim.opt.termguicolors = true
-
-vim.opt.scrolloff = 8
-
+-- search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.wildmode = "list:longest"
 
-vim.opt.colorcolumn = "80"
+-- appearance
+vim.opt.colorcolumn = "80,120"
+vim.opt.signcolumn = "yes"
+vim.opt.winborder = "rounded"
 
-vim.opt.swapfile = false
-vim.opt.backup = false
-vim.opt.undofile = true -- build-in persistent undo
-
-vim.opt.clipboard = "unnamedplus" -- use system clipboard
-
-vim.o.signcolumn = "yes"
-vim.o.winborder = "rounded"
+-- folding
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 99
+vim.opt.foldmethod = "expr"
