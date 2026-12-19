@@ -5,7 +5,7 @@ require("dtiderko.keymaps")
 --                                  Plugins                                  --
 -------------------------------------------------------------------------------
 
-require("dtiderko.cmp")
+require("dtiderko.blink")
 require("dtiderko.git")
 require("dtiderko.lsp")
 require("dtiderko.dap")
