@@ -35,8 +35,7 @@ vim.pack.add({
 
 require("mini.pairs").setup()
 require("mini.cursorword").setup()
-local hipatterns = require("mini.hipatterns")
-hipatterns.setup({
+require("mini.hipatterns").setup({
 	highlighters = {
 		-- Highlight standalone 'FIXME', 'HACK', 'TODO', 'NOTE'
 		fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "MiniHipatternsFixme" },
@@ -45,7 +44,7 @@ hipatterns.setup({
 		note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "MiniHipatternsNote" },
 
 		-- Highlight hex color strings (`#rrggbb`) using that color
-		hex_color = hipatterns.gen_highlighter.hex_color(),
+		hex_color = require("mini.hipatterns").gen_highlighter.hex_color(),
 	},
 })
 
