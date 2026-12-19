@@ -1,7 +1,6 @@
 vim.pack.add({
 	"https://github.com/NeogitOrg/neogit",
-	"https://github.com/nvim-lua/plenary.nvim",
-	"https://github.com/sindrets/diffview.nvim",
-	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/nvim-mini/mini.diff",
 })
+require("mini.diff").setup({ view = { style = "sign" } })
 vim.keymap.set("n", "<leader>G", vim.cmd.Neogit)
