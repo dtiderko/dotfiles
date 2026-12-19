@@ -27,7 +27,7 @@ vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 -------------------------------------------------------------------------------
 
 vim.pack.add({
-	"https://github.com/lukas-reineke/indent-blankline.nvim",
+	"https://github.com/saghen/blink.indent",
 	"https://github.com/nvim-mini/mini.cursorword",
 	"https://github.com/nvim-mini/mini.pairs",
 	"https://github.com/nvim-mini/mini.hipatterns",
@@ -35,7 +35,6 @@ vim.pack.add({
 
 require("mini.pairs").setup()
 require("mini.cursorword").setup()
-require("ibl").setup()
 local hipatterns = require("mini.hipatterns")
 hipatterns.setup({
 	highlighters = {
