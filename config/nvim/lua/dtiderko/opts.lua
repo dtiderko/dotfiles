@@ -31,3 +31,6 @@ vim.opt.winborder = "rounded"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
 vim.opt.foldmethod = "expr"
+
+-- allow project configs
+vim.opt.ex = true
