@@ -2,6 +2,7 @@ vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/mason-org/mason-lspconfig.nvim",
+	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/stevearc/conform.nvim",
 })
 
@@ -14,6 +15,7 @@ local lsp_servers = {
 	"html",
 	"jsonls",
 	"lua_ls",
+	"rnix-lsp",
 	"ruff",
 	"rust_analyzer",
 	"stylua",
@@ -23,6 +25,10 @@ local lsp_servers = {
 }
 
 require("mason").setup()
+require("mason-tool-installer").setup({
+	ensure_installed = lsp_servers,
+	auto_update = true,
+})
 require("mason-lspconfig").setup({
 	ensure_installed = lsp_servers,
 })
