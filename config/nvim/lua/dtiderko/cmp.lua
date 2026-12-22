@@ -9,7 +9,7 @@ cmp.build():pwait()
 cmp.setup({
 	keymap = {
 		preset = "default",
-		["<CR>"] = { "accept", "fallback" },
+		["<Tab>"] = { "accept", "fallback" },
 	},
 	completion = {
 		list = { selection = { auto_insert = false } },
