@@ -8,13 +8,6 @@ Run the following command:
 bash check_deps.sh
 ```
 
-**For Neovim:** \
-- run `:checkhealth` inside Neovim
-
-**For Emacs:** \
-- check the [Doom Emacs requirements](https://doomemacs.org/#prerequisites)
-- run `doom doctor` in any console
-
 ## Installation
 
 > To execute this script you **have to be in the same directory** as the script.
