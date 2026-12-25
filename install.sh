@@ -26,12 +26,7 @@ else
 fi
 
 # some bash stuff to add
-cat << 'EOF' >> ~/.dotfiles_bashrc
-# import nix commands if they exist
-if [ -f $HOME/.nix-profile/etc/profile.d/nix.sh ]; then
-    . $HOME/.nix-profile/etc/profile.d/nix.sh
-fi
-
+cat <<'EOF' >>~/.dotfiles_bashrc
 # init bash style and direnv
 eval "$(starship init bash)"
 eval "$(direnv hook bash)"
@@ -57,7 +52,7 @@ PATH=$PATH:$HOME/.config/emacs/bin
 DOOMDIR=$HOME/.config/doom
 EOF
 if [ ! -f ~/.bashrc ]; then touch ~/.bashrc; fi
-echo ". \$HOME/.dotfiles_bashrc" >> ~/.bashrc
+echo ". \$HOME/.dotfiles_bashrc" >>~/.bashrc
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; sed -i '/^\. \$HOME\/\.dotfiles_bashrc/d' ~/.bashrc"
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; rm ~/.dotfiles_bashrc"
 
@@ -65,5 +60,5 @@ nix profile add ./nixvim/
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; nix profile remove nixvim --extra-experimental-features nix-command --extra-experimental-features flakes"
 
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; rm uninstall.sh"
-echo "$UNINSTALL_SCRIPT" > uninstall.sh
+echo "$UNINSTALL_SCRIPT" >uninstall.sh
 chmod +x uninstall.sh
