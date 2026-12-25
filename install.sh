@@ -61,6 +61,9 @@ echo ". \$HOME/.dotfiles_bashrc" >> ~/.bashrc
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; sed -i '/^\. \$HOME\/\.dotfiles_bashrc/d' ~/.bashrc"
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; rm ~/.dotfiles_bashrc"
 
+nix profile add ./nixvim/
+UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; nix profile remove nixvim --extra-experimental-features nix-command --extra-experimental-features flakes"
+
 UNINSTALL_SCRIPT="$UNINSTALL_SCRIPT; rm uninstall.sh"
 echo "$UNINSTALL_SCRIPT" > uninstall.sh
 chmod +x uninstall.sh
