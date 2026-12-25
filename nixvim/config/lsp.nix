@@ -9,7 +9,7 @@ let
     "html"
     "jsonls"
     "lua_ls"
-    "nixd"
+    "nil_ls"
     "ruff"
     "rust_analyzer"
     "ts_ls"
