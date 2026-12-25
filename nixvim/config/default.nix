@@ -10,6 +10,22 @@
     ./treesitter.nix
   ];
 
+  performance = {
+    byteCompileLua = {
+      enable = true;
+      luaLib = true;
+      nvimRuntime = true;
+      plugins = true;
+    };
+    combinePlugins = {
+      enable = true;
+      standalonePlugins = [
+        "oil.nvim"
+        "conform.nvim"
+      ];
+    };
+  };
+
   colorschemes.gruvbox = {
     enable = true;
     settings.transparent_mode = true;
